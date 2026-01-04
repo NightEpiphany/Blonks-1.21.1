@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "B": "minecraft:bone_meal",
-    "G": "minecraft:gunpowder"
+    "B": {"item": "minecraft:bone_meal"},
+    "G": {"item": "minecraft:gunpowder"}
   },
   "pattern": [
     "BG ",

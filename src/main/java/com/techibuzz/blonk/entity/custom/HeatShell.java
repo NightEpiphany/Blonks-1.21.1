@@ -1,9 +1,10 @@
 package com.techibuzz.blonk.entity.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
+import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,6 +21,12 @@ public class HeatShell extends Shell {
         this.entityDamage = 40.0f;
 
         this.gravity = 0.0035f;
+    }
+
+    public HeatShell(EntityType<? extends @NotNull AbstractHurtingProjectile> entityType, Position position, Level level, Direction direction) {
+        this(entityType, position, level);
+
+        initializeRotationFromDirection(direction);
     }
 
     @Override

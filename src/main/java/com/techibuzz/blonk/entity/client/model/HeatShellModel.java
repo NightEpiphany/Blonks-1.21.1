@@ -1,20 +1,25 @@
 package com.techibuzz.blonk.entity.client.model;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.techibuzz.blonk.Blonk;
-import com.techibuzz.blonk.entity.client.renderstate.ShellRenderState;
+import com.techibuzz.blonk.entity.custom.HeatShell;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 
-public class HeatShellModel extends EntityModel<ShellRenderState> {
-    public static final ModelLayerLocation HEAT_SHELL = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Blonk.MOD_ID, "heat_shell"), "main");
+public class HeatShellModel<E extends HeatShell> extends EntityModel<@NotNull E> {
+    public static final ModelLayerLocation HEAT_SHELL = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Blonk.MOD_ID, "heat_shell"), "main");
+
+    private final ModelPart heat_shell;
 
     public HeatShellModel(ModelPart root) {
-		super(root, RenderTypes::entityCutoutNoCull);
+		super();
+        this.heat_shell = root.getChild("heat_shell");
 	}
     
 	public static LayerDefinition getTexturedModelData() {
@@ -28,5 +33,15 @@ public class HeatShellModel extends EntityModel<ShellRenderState> {
         fins.addOrReplaceChild("fin1_r1", CubeListBuilder.create().texOffs(0, 0).addBox(-4.5F, -6.0F, 0.0F, 9.0F, 12.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7854F, 0.0F, 0.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 64);
+    }
+
+    @Override
+    public void setupAnim(@NotNull E entity, float f, float g, float h, float i, float j) {
+
+    }
+
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int i, int j, int k) {
+        this.heat_shell.render(poseStack, vertexConsumer, i, j, k);
     }
 }

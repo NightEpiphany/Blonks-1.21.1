@@ -1,27 +1,28 @@
 package com.techibuzz.blonk.entity.client.model;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.techibuzz.blonk.Blonk;
-import com.techibuzz.blonk.entity.client.renderstate.ShellRenderState;
+import com.techibuzz.blonk.entity.custom.Shell;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.model.*;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 
 @Environment(EnvType.CLIENT)
-public class ShellModel extends EntityModel<ShellRenderState> {
-    public static final ModelLayerLocation SHELL = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Blonk.MOD_ID, "shell"), "main");
+public class ShellModel<E extends Shell> extends EntityModel<@NotNull E> {
+    public static final ModelLayerLocation SHELL = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Blonk.MOD_ID, "shell"), "main");
+
+    private final ModelPart shell;
 
     public ShellModel(ModelPart root) {
-        super(root, RenderTypes::entitySolid);
+        super();
+        this.shell = root.getChild("shell");
     }
 
     public static LayerDefinition getTexturedModelData() {
@@ -32,5 +33,15 @@ public class ShellModel extends EntityModel<ShellRenderState> {
                 PartPose.offsetAndRotation(0,0,-1.5F,0, (float) -Math.PI, 0));
 
         return LayerDefinition.create(modelData, 32, 32);
+    }
+
+    @Override
+    public void setupAnim(@NotNull E entity, float f, float g, float h, float i, float j) {
+
+    }
+
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int i, int j, int k) {
+        this.shell.render(poseStack, vertexConsumer, i, j, k);
     }
 }

@@ -3,7 +3,7 @@
   "category": "equipment",
   "group": "shell",
   "ingredients": [
-    "blonk:ammo_rack"
+     {"item": "blonk:ammo_rack"}
   ],
   "result": {
     "count": 9,

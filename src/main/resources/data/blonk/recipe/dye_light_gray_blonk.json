@@ -3,24 +3,58 @@
   "category": "equipment",
   "group": "blonk",
   "ingredients": [
-    "minecraft:light_gray_dye",
+    {
+      "item": "minecraft:light_gray_dye"
+    },
     [
-      "blonk:black_blonk",
-      "blonk:blue_blonk",
-      "blonk:brown_blonk",
-      "blonk:cyan_blonk",
-      "blonk:gray_blonk",
-      "blonk:green_blonk",
-      "blonk:light_blue_blonk",
-      "blonk:lime_blonk",
-      "blonk:magenta_blonk",
-      "blonk:orange_blonk",
-      "blonk:pink_blonk",
-      "blonk:purple_blonk",
-      "blonk:red_blonk",
-      "blonk:white_blonk",
-      "blonk:yellow_blonk",
-      "blonk:blonk"
+	  {
+        "item": "blonk:black_blonk"
+      },
+      {
+        "item": "blonk:blue_blonk"
+      },
+      {
+        "item": "blonk:brown_blonk"
+      },
+      {
+        "item": "blonk:cyan_blonk"
+      },
+      {
+        "item": "blonk:gray_blonk"
+      },
+      {
+        "item": "blonk:green_blonk"
+      },
+      {
+        "item": "blonk:light_blue_blonk"
+      },
+      {
+        "item": "blonk:light_gray_blonk"
+      },
+      {
+        "item": "blonk:lime_blonk"
+      },
+      {
+        "item": "blonk:magenta_blonk"
+      },
+      {
+        "item": "blonk:orange_blonk"
+      },
+      {
+        "item": "blonk:pink_blonk"
+      },
+      {
+        "item": "blonk:purple_blonk"
+      },
+      {
+        "item": "blonk:red_blonk"
+      },
+      {
+        "item": "blonk:yellow_blonk"
+      },
+      {
+        "item": "blonk:white_blonk"
+      }
     ]
   ],
   "result": {

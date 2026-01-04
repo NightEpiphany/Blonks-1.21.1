@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "C": "blonk:casing",
-    "E": "blonk:explosive_mix",
-    "T": "minecraft:tnt"
+    "C": {"item": "blonk:casing"},
+    "E": {"item": "blonk:explosive_mix"},
+    "T": {"item": "minecraft:tnt"}
   },
   "pattern": [
     " T ",

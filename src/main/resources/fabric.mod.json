@@ -1,31 +1,31 @@
 {
-  "schemaVersion": 1,
-  "id": "blonk",
-  "version": "${version}",
-  "name": "Blonks",
-  "description": "This mod adds tank-like blocks called Blonks",
-  "authors": ["TechiBuzz"],
-  "contact": {},
-  "license": "MIT",
-  "icon": "assets/blonk/icon.png",
-  "environment": "*",
-  "entrypoints": {
-    "fabric-datagen": [
-      "com.techibuzz.blonk.BlonkDataGenerator"
-    ],
-    "client": [
-      "com.techibuzz.blonk.BlonkClient"
-    ],
-    "main": [
-      "com.techibuzz.blonk.Blonk"
-    ]
-  },
-  "mixins": [
-    "blonk.mixins.json"
-  ],
-  "depends": {
-    "fabricloader": ">=${loader_version}",
-    "fabric": "*",
-    "minecraft": "${minecraft_version}"
-  }
+	"schemaVersion": 1,
+	"id": "blonk",
+	"version": "${version}",
+	"name": "Blonk",
+	"description": "This mod adds tank-like blocks called Blonks",
+	"authors": [
+		"TechiBuzz","NightEpiphany"
+	],
+	"license": "MIT",
+	"icon": "assets/blonk/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.techibuzz.blonk.Blonk"
+		],
+		"client": [
+			"com.techibuzz.blonk.BlonkClient"
+		]
+	},
+	"mixins": [
+		"blonk.mixins.json"
+	],
+	"accessWidener": "blonk.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.18",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
 }

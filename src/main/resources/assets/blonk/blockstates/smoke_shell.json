@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "count=1": [
+      {
+        "model": "blonk:block/smoke_shell_1"
+      },
+      {
+        "model": "blonk:block/smoke_shell_1",
+        "y": 90
+      },
+      {
+        "model": "blonk:block/smoke_shell_1",
+        "y": 180
+      },
+      {
+        "model": "blonk:block/smoke_shell_1",
+        "y": 270
+      }
+    ],
+    "count=2": [
+      {
+        "model": "blonk:block/smoke_shell_2"
+      },
+      {
+        "model": "blonk:block/smoke_shell_2",
+        "y": 90
+      },
+      {
+        "model": "blonk:block/smoke_shell_2",
+        "y": 180
+      },
+      {
+        "model": "blonk:block/smoke_shell_2",
+        "y": 270
+      }
+    ],
+    "count=3": [
+      {
+        "model": "blonk:block/smoke_shell_3"
+      },
+      {
+        "model": "blonk:block/smoke_shell_3",
+        "y": 90
+      },
+      {
+        "model": "blonk:block/smoke_shell_3",
+        "y": 180
+      },
+      {
+        "model": "blonk:block/smoke_shell_3",
+        "y": 270
+      }
+    ],
+    "count=4": [
+      {
+        "model": "blonk:block/smoke_shell_4"
+      },
+      {
+        "model": "blonk:block/smoke_shell_4",
+        "y": 90
+      },
+      {
+        "model": "blonk:block/smoke_shell_4",
+        "y": 180
+      },
+      {
+        "model": "blonk:block/smoke_shell_4",
+        "y": 270
+      }
+    ]
+  }
+}

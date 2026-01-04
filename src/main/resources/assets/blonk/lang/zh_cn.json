@@ -1,0 +1,53 @@
+{
+  "item.blonk.casing": "弹壳",
+  "item.blonk.explosive_mix": "爆炸混合物",
+  "item.blonk.gun_barrel": "雷管",
+  "item.blonk.metal_alloy": "废钢锭",
+  "item.blonk.scrap": "钢铁碎片",
+
+  "item.blonk.shell": "普通弹",
+  "item.blonk.dragon_shell": "龙息弹",
+  "item.blonk.he_shell": "速射弹",
+  "item.blonk.heat_shell": "燃烧弹",
+  "item.blonk.nuclear_shell": "核裂变弹",
+  "item.blonk.smoke_shell": "烟雾弹",
+
+  "item.blonk.shell_testing_item": "测试",
+
+  "block.blonk.ammo_rack": "弹药捆",
+
+  "block.blonk.blonk": "爆破器",
+  "block.blonk.black_blonk": "黑色爆破器",
+  "block.blonk.blue_blonk": "蓝色爆破器",
+  "block.blonk.brown_blonk": "棕色爆破器",
+  "block.blonk.cyan_blonk": "青色爆破器",
+  "block.blonk.gray_blonk": "灰色爆破器",
+  "block.blonk.green_blonk": "绿色爆破器",
+  "block.blonk.light_blue_blonk": "淡蓝色爆破器",
+  "block.blonk.light_gray_blonk": "淡灰色爆破器",
+  "block.blonk.lime_blonk": "黄绿色爆破器",
+  "block.blonk.magenta_blonk": "洋红色爆破器",
+  "block.blonk.orange_blonk": "橙色爆破器",
+  "block.blonk.pink_blonk": "粉色爆破器",
+  "block.blonk.purple_blonk": "紫色爆破器",
+  "block.blonk.red_blonk": "红色爆破器",
+  "block.blonk.white_blonk": "白色爆破器",
+  "block.blonk.yellow_blonk": "黄色爆破器",
+  "block.blonk.broken_blonk": "损坏的爆破器",
+
+  "itemGroup.blonk_item_group": "爆破",
+
+  "screen.blonk.blonk": "爆破器",
+
+  "sounds.blonk.blonk_load": "爆破器：装载",
+  "sounds.blonk.blonk_load_fail": "爆破器：未装载",
+  "sounds.blonk.blonk_shoot": "爆破器：发射",
+  "sounds.blonk.blonk_repair": "爆破器：修复完成",
+  "container.blonk_inside": "爆破器",
+  "entity.blonk.shell": "Shell",
+  "entity.blonk.nuclear_shell": "Nuclear Shell",
+  "entity.blonk.he_shell": "Helium Shell",
+  "entity.blonk.heat_shell": "Heat Shell",
+  "entity.blonk.smoke_shell": "Smoke Shell",
+  "entity.blonk.dragon_shell": "Dragon Shell"
+}

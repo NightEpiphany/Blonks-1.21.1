@@ -1,54 +1,17 @@
 package com.techibuzz.blonk.entity.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-import com.techibuzz.blonk.entity.client.renderstate.ShellRenderState;
+import com.techibuzz.blonk.Blonk;
+import com.techibuzz.blonk.entity.client.model.ShellModel;
 import com.techibuzz.blonk.entity.custom.Shell;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.resources.ResourceLocation;
 
 @Environment(EnvType.CLIENT)
-public class ShellRenderer extends EntityRenderer<Shell, ShellRenderState> {
-    private final EntityModel<ShellRenderState> model;
-    private final Identifier texture;
-
-    public ShellRenderer(EntityRendererProvider.Context context, EntityModel<ShellRenderState> model, Identifier texture) {
-        super(context);
-        this.model = model;
-        this.texture = texture;
-    }
-
-    @Override
-    public void submit(ShellRenderState shellRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
-        poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(shellRenderState.yRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees(shellRenderState.xRot));
-
-        submitNodeCollector.submitModel(this.model, shellRenderState, poseStack, RenderTypes.entityCutoutNoCull(this.texture), shellRenderState.lightCoords, OverlayTexture.NO_OVERLAY, shellRenderState.outlineColor, null);
-
-        poseStack.popPose();
-        super.submit(shellRenderState, poseStack, submitNodeCollector, cameraRenderState);
-    }
-
-    @Override
-    public @NotNull ShellRenderState createRenderState() {
-        return new ShellRenderState();
-    }
-
-    @Override
-    public void extractRenderState(Shell shell, ShellRenderState shellRenderState, float tickProgress) {
-        super.extractRenderState(shell, shellRenderState, tickProgress);
-        shellRenderState.yRot = shell.getYRot(tickProgress);
-        shellRenderState.xRot = shell.getXRot(tickProgress);
+public class ShellRenderer extends AbstractShellRenderer<Shell, EntityModel<Shell>>{
+    public ShellRenderer(EntityRendererProvider.Context context) {
+        super(context, ResourceLocation.fromNamespaceAndPath(Blonk.MOD_ID, "textures/entity/shell/shell.png"), new ShellModel<>(context.bakeLayer(ShellModel.SHELL)));
     }
 }
-

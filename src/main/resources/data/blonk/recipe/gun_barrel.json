@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": "blonk:metal_alloy",
-    "I": "minecraft:iron_ingot"
+    "A": {"item": "blonk:metal_alloy"},
+    "I": {"item": "minecraft:iron_ingot"}
   },
   "pattern": [
     "IIA",

@@ -4,7 +4,7 @@
   "cookingtime": 200,
   "experience": 1.2,
   "group": "netherite_scrap",
-  "ingredient": "blonk:broken_blonk",
+  "ingredient": {"item": "blonk:broken_blonk"},
   "result": {
     "id": "minecraft:netherite_scrap"
   }

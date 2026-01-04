@@ -7,16 +7,17 @@ import net.minecraft.core.Position;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
 public class HeatShellItem extends ShellItem {
-    public HeatShellItem(Properties properties) {
-        super(properties);
+    public HeatShellItem(Block block, Properties properties) {
+        super(block, properties);
     }
 
     @Override
     public @NotNull Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
-        return new HeatShell(ModEntities.HEAT_SHELL, pos, level);
+        return new HeatShell(ModEntities.HEAT_SHELL, pos, level, direction);
     }
 
     @Override

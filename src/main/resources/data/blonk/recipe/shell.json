@@ -3,8 +3,8 @@
   "category": "equipment",
   "group": "shell",
   "key": {
-    "C": "blonk:casing",
-    "E": "blonk:explosive_mix"
+    "C": {"item": "blonk:casing"},
+    "E": {"item": "blonk:explosive_mix"}
   },
   "pattern": [
     "   ",

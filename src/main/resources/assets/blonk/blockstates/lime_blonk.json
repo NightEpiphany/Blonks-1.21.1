@@ -14,6 +14,14 @@
     "facing=west": {
       "model": "blonk:block/lime_blonk",
       "y": 270
+    },
+    "facing=up": {
+      "model": "blonk:block/lime_blonk",
+      "x": -90
+    },
+    "facing=down": {
+      "model": "blonk:block/lime_blonk",
+      "x": 90
     }
   }
 }

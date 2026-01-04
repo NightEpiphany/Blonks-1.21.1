@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "G": "blonk:gun_barrel",
-    "K": "minecraft:dried_kelp_block",
-    "M": "blonk:metal_alloy",
-    "N": "minecraft:netherite_scrap",
-    "P": "minecraft:piston"
+    "G": {"item": "blonk:gun_barrel"},
+    "K": {"item": "minecraft:dried_kelp_block"},
+    "M": {"item": "blonk:metal_alloy"},
+    "N": {"item": "minecraft:netherite_scrap"},
+    "P": {"item": "minecraft:piston"}
   },
   "pattern": [
     "MMM",

@@ -3,31 +3,34 @@ package com.techibuzz.blonk.block;
 import com.techibuzz.blonk.Blonk;
 import com.techibuzz.blonk.block.custom.BlonkBlock;
 import com.techibuzz.blonk.block.custom.BrokenBlonkBlock;
-import java.util.function.Function;
+import com.techibuzz.blonk.block.custom.ShellBlock;
+import com.techibuzz.blonk.block.custom.SmallShellBlock;
 import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.component.DamageResistant;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Function;
 
 public class ModBlocks {
     public static final Block AMMO_RACK = register(
             "ammo_rack",
-            Block::new,
+            RotatedPillarBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_YELLOW)
-                    .sound(SoundType.IRON)
+                    .sound(SoundType.METAL)
                     .instabreak(),
             true,
-            new Item.Properties().fireResistant()
+            new Item.Properties().fireResistant().rarity(Rarity.UNCOMMON)
     );
 
     public static final Block BLONK = register(
@@ -239,22 +242,95 @@ public class ModBlocks {
             BrokenBlonkBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
-                    .sound(SoundType.IRON)
+                    .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops()
-                    .strength(5.0F, 6.0F),
+                    .strength(5.0F, 1200.0F),
             true,
-            new Item.Properties().component(DataComponents.DAMAGE_RESISTANT, new DamageResistant(DamageTypeTags.IS_EXPLOSION)).fireResistant()
+            new Item.Properties().fireResistant()
     );
 
-    private static Block register(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem, Item.Properties customItemSettings) {
-        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(Blonk.MOD_ID, name));
-        Block block = blockFactory.apply(settings.setId(blockKey));
+    public static final Block SHELL_BLOCK = register(
+            "shell",
+            SmallShellBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .instabreak(),
+            false,
+            null
+    );
+
+    public static final Block NUCLEAR_SHELL_BLOCK = register(
+            "nuclear_shell",
+            properties -> new ShellBlock.NuclearShellBlock(properties, 16.0F, 24.0F),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .noOcclusion()
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .strength(5.0F, 23.0F),
+            false,
+            null
+    );
+
+    public static final Block SMOKE_SHELL_BLOCK = register(
+            "smoke_shell",
+            SmallShellBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .instabreak(),
+            false,
+            null
+    );
+
+    public static final Block HE_SHELL_BLOCK = register(
+            "he_shell",
+            SmallShellBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .instabreak(),
+            false,
+            null
+    );
+
+    public static final Block HEAT_SHELL_BLOCK = register(
+            "heat_shell",
+            ShellBlock.HeatShellBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .instabreak(),
+            false,
+            null
+    );
+
+    public static final Block DRAGON_SHELL_BLOCK = register(
+            "dragon_shell",
+            ShellBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .instabreak(),
+            false,
+            null
+    );
+
+    private static Block register(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem, @Nullable Item.Properties customItemSettings) {
+        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(Blonk.MOD_ID, name));
+        Block block = blockFactory.apply(settings);
 
         // Blocks with items
         if (shouldRegisterItem) {
-            ResourceKey<Item> itemKey =  ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(Blonk.MOD_ID, name));
+            ResourceKey<Item> itemKey =  ResourceKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath(Blonk.MOD_ID, name));
 
-            BlockItem blockItem = new BlockItem(block, customItemSettings.setId(itemKey).useBlockDescriptionPrefix());
+            assert customItemSettings != null;
+            BlockItem blockItem = new BlockItem(block, customItemSettings);
 
             Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
         }

@@ -1,6 +1,5 @@
 package com.techibuzz.blonk.block.entity;
 
-import com.mojang.serialization.Codec;
 import com.techibuzz.blonk.block.ModBlockEntities;
 import com.techibuzz.blonk.screen.custom.BlonkMenu;
 import net.minecraft.core.BlockPos;
@@ -17,8 +16,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,19 +34,19 @@ public class BlonkBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput view) {
-        super.saveAdditional(view);
+    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
+        super.saveAdditional(compoundTag, provider);
 
-        view.putFloat("firing_power", this.firing_power);
-        ContainerHelper.saveAllItems(view, this.items);
+        compoundTag.putFloat("firing_power", this.firing_power);
+        ContainerHelper.saveAllItems(compoundTag, this.items, provider);
     }
 
     @Override
-    protected void loadAdditional(ValueInput view) {
-        super.loadAdditional(view);
+    protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
+        super.loadAdditional(compoundTag, provider);
 
-        this.firing_power = view.read("firing_power", Codec.FLOAT).orElse(1.5f);
-        ContainerHelper.loadAllItems(view, this.items);
+        this.firing_power = compoundTag.getFloat("firing_power");
+        ContainerHelper.loadAllItems(compoundTag, this.items, provider);
     }
 
     @Override

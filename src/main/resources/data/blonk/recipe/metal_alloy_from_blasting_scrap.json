@@ -4,7 +4,7 @@
   "cookingtime": 100,
   "experience": 1.5,
   "group": "blonk:metal_alloy",
-  "ingredient": "blonk:scrap",
+  "ingredient": {"item": "blonk:scrap"},
   "result": {
     "id": "blonk:metal_alloy"
   }

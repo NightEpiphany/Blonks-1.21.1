@@ -35,12 +35,19 @@
   "block.blonk.yellow_blonk": "Yellow Blonk",
   "block.blonk.broken_blonk": "Broken Blonk",
 
-  "itemGroup.blonk_item_group": "Blonk Mod Items",
+  "itemGroup.blonk_item_group": "Blonk",
 
   "screen.blonk.blonk": "Blonk",
 
   "sounds.blonk.blonk_load": "Blonk Loaded",
   "sounds.blonk.blonk_load_fail": "Blonk Loading Failed",
   "sounds.blonk.blonk_shoot": "Blonk Fired",
-  "sounds.blonk.blonk_repair": "Blonk Repaired"
+  "sounds.blonk.blonk_repair": "Blonk Repaired",
+  "container.blonk_inside": "Blonk",
+  "entity.blonk.shell": "Shell",
+  "entity.blonk.nuclear_shell": "Nuclear Shell",
+  "entity.blonk.he_shell": "Helium Shell",
+  "entity.blonk.heat_shell": "Heat Shell",
+  "entity.blonk.smoke_shell": "Smoke Shell",
+  "entity.blonk.dragon_shell": "Dragon Shell"
 }
